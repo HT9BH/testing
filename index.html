@@ -47,7 +47,7 @@ button{width:100%;padding:14px;font-size:1.05rem;font-weight:600;border:0;border
 </main>
 <script>
 (function(){
-  var PASSWORD="testingweb";
+  var PASSWORD="006700";
   var pw=document.getElementById("pw"),msg=document.getElementById("msg"),
       login=document.getElementById("login"),done=document.getElementById("done");
   function check(){
@@ -60,7 +60,8 @@ button{width:100%;padding:14px;font-size:1.05rem;font-weight:600;border:0;border
     done.classList.add("hidden");login.classList.remove("hidden");pw.value="";pw.focus();
   });
   if("serviceWorker" in navigator){
-    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}
   }
 })();
 </script>
